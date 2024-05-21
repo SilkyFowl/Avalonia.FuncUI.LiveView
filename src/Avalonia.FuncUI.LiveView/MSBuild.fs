@@ -12,8 +12,8 @@ module MSBuildLocator =
     let register () =
         let visualStudioInstances = MSBuildLocator.QueryVisualStudioInstances()
         let instance = visualStudioInstances |> Seq.maxBy (fun i -> i.Version)
-
-        if MSBuildLocator.CanRegister then
+        
+        if MSBuildLocator.CanRegister && (not MSBuildLocator.IsRegistered) then
             MSBuildLocator.RegisterInstance(instance)
 
     /// Registers the highest version instance of MSBuild found on the machine if it is not already registered.

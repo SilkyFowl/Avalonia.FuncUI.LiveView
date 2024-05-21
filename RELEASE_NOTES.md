@@ -1,3 +1,8 @@
+### 0.0.4-preview05
+
+* Support FSharp.Analyzers.SDK 0.25.0.
+* Support Avalonia.FuncUI 1.3.0.
+
 ### 0.0.4-preview04
 
 * Support FSharp.Analyzers.SDK 0.24.0.

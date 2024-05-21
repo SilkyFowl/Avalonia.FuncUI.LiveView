@@ -43,11 +43,16 @@ let references =
 
 open FSharp.Compiler.Symbols
 
+type LivePreviewFuncs = ResizeArray<FSharpMemberOrFunctionOrValue * list<list<FSharpMemberOrFunctionOrValue>>>
+type InvalidLivePreviewFuncs = ResizeArray<FSharpMemberOrFunctionOrValue * list<list<FSharpMemberOrFunctionOrValue>>>
+type InvalidStringCalls = ResizeArray<exn * range * FSharpMemberOrFunctionOrValue * list<FSharpType> * list<FSharpExpr>>
+type NotSuppurtPatterns = ResizeArray<Exception * FSharpExpr>
+
 type FuncUIAnalysisResult =
-    { livePreviewFuncs: ResizeArray<FSharpMemberOrFunctionOrValue * list<list<FSharpMemberOrFunctionOrValue>>>
-      invalidLivePreviewFuncs: ResizeArray<FSharpMemberOrFunctionOrValue * list<list<FSharpMemberOrFunctionOrValue>>>
-      invalidStringCalls: ResizeArray<exn * range * FSharpMemberOrFunctionOrValue * list<FSharpType> * list<FSharpExpr>>
-      notSuppurtPatterns: ResizeArray<Exception * FSharpExpr> }
+    { livePreviewFuncs: LivePreviewFuncs
+      invalidLivePreviewFuncs: InvalidLivePreviewFuncs
+      invalidStringCalls: InvalidStringCalls
+      notSuppurtPatterns: NotSuppurtPatterns }
 
 type FuncUIAnalysisResultCount =
     { livePreviewFuncCount: int
@@ -65,15 +70,16 @@ module FuncUIAnalysisResult =
 type FuncUIAnalysisService() =
     let checker: FSharpChecker = FSharpChecker.Create(keepAssemblyContents = true)
 
+    let tempFsx = Path.ChangeExtension(Path.GetTempFileName(), "fsx")
+
     let parseAndCheckSingleFileAsync (input) =
 
         async {
-            let file = Path.ChangeExtension(Path.GetTempFileName(), "fsx")
-            do! File.WriteAllTextAsync(file, input) |> Async.AwaitTask
+            do! File.WriteAllTextAsync(tempFsx, input) |> Async.AwaitTask
 
             let! projOptions, _errors =
                 checker.GetProjectOptionsFromScript(
-                    file,
+                    tempFsx,
                     SourceText.ofString input,
                     assumeDotNetFramework = false,
                     otherFlags = references
@@ -90,10 +96,10 @@ type FuncUIAnalysisService() =
 
     let runFuncUIAnalysisAsync sourceCode =
         async {
-            let livePreviewFuncs = ResizeArray()
-            let invalidLivePreviewFuncs = ResizeArray()
-            let invalidStringCalls = ResizeArray()
-            let notSuppurtPattern = ResizeArray()
+            let livePreviewFuncs: LivePreviewFuncs = ResizeArray()
+            let invalidLivePreviewFuncs: InvalidLivePreviewFuncs = ResizeArray()
+            let invalidStringCalls: InvalidStringCalls = ResizeArray()
+            let notSuppurtPattern: NotSuppurtPatterns = ResizeArray()
 
             let! results = sourceCode |> parseAndCheckSingleFileAsync
 
@@ -115,27 +121,17 @@ type FuncUIAnalysisService() =
                   notSuppurtPatterns = notSuppurtPattern }
         }
 
-    let agent =
-        MailboxProcessor<string * AsyncReplyChannel<FuncUIAnalysisResult>>.Start(fun (inbox) ->
-            let rec loop () =
-                async {
-                    let! code, rc = inbox.Receive()
-                    let! result = runFuncUIAnalysisAsync code
-                    rc.Reply(result)
 
-                    return! loop ()
-                }
+    member _.FuncUIAnalysisAsync code = runFuncUIAnalysisAsync code
 
-            loop ())
-
-    member _.FuncUIAnalysisAsync code =
-        agent.PostAndAsyncReply(fun rc -> code, rc)
 
     interface IDisposable with
-        member _.Dispose() = agent.Dispose()
+        member _.Dispose() = File.Delete(tempFsx)
 
 
-let funcUIAnalysisService = lazy new FuncUIAnalysisService()
 
 let runFuncUIAnalysisAsync sourceCode =
-    funcUIAnalysisService.Value.FuncUIAnalysisAsync sourceCode
+    task {
+        use funcUIAnalysisService = new FuncUIAnalysisService()
+        return! funcUIAnalysisService.FuncUIAnalysisAsync sourceCode
+    }

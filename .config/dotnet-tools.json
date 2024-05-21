@@ -15,7 +15,7 @@
       ]
     },
     "silkyfowl.avalonia.funcui.liveview.cli": {
-      "version": "0.0.4-preview04",
+      "version": "0.0.4-preview05",
       "commands": [
         "funcui-liveview"
       ]

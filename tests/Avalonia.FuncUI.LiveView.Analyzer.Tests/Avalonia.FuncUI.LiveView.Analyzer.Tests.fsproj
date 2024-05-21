@@ -10,6 +10,7 @@
     <Compile Include="TestCodeSnippets.fs" />
     <Compile Include="FuncUIAnalysisTests.fs" />
     <Compile Include="Program.fs" />
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Avalonia.FuncUI.LiveView.Analyzer\Avalonia.FuncUI.LiveView.Analyzer.fsproj" />
