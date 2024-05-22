@@ -9,13 +9,13 @@
       ]
     },
     "fantomas": {
-      "version": "6.2.3",
+      "version": "6.3.4",
       "commands": [
         "fantomas"
       ]
     },
     "silkyfowl.avalonia.funcui.liveview.cli": {
-      "version": "0.0.4-preview05",
+      "version": "0.0.4-preview06",
       "commands": [
         "funcui-liveview"
       ]
