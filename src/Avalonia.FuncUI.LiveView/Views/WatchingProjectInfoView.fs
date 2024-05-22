@@ -37,15 +37,19 @@ module AutoEvalCheckBox =
         ]
 
 module EvalTextView =
+    open Avalonia.FuncUI.Types
     let create (msgs: Msg list) showEvalText attrs =
-        TextBox.create [
+        SelectableTextBlock.create [
             yield! attrs
             match msgs with
             | { Contents = contents } :: _ when showEvalText ->
-                TextBox.acceptsReturn true
-                TextBox.textWrapping TextWrapping.Wrap
-                TextBox.text (String.concat "" contents)
-            | _ -> TextBox.isVisible false
+                SelectableTextBlock.textWrapping TextWrapping.Wrap
+                SelectableTextBlock.inlines [
+                    for line in contents do
+                        Run.createText line :> IView
+                        LineBreak.simple
+                ]
+            | _ -> SelectableTextBlock.isVisible false
         ]
 
 module PreviewFuncsView =
