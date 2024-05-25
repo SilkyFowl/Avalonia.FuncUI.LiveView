@@ -15,6 +15,7 @@ nuget Avalonia.FuncUI.Elmish ~> 1.4.0
 
 nuget Avalonia ~> 11.0.9
 nuget Avalonia.Desktop
+nuget Avalonia.Headless
 nuget Avalonia.Diagnostics
 nuget Avalonia.Themes.Fluent
 nuget Avalonia.Themes.Simple

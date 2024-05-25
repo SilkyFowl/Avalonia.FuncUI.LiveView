@@ -7,8 +7,6 @@ open System.Net.Sockets
 open System.Threading
 open System.Threading.Channels
 
-open Avalonia.Skia
-
 open FSharp.Analyzers.SDK
 open FSharp.Control
 
@@ -71,8 +69,6 @@ type AnalyzerService() =
 
             cts.Dispose()
 
-    do AppDomain.CurrentDomain.ProcessExit.Add(dispose)
-
 
     interface IAnalyzerService with
         member __.PostAsync ct msg =
@@ -84,8 +80,64 @@ type AnalyzerService() =
     interface IDisposable with
         member __.Dispose() = dispose ()
 
-let service: IAnalyzerService = new AnalyzerService()
+module ISourceText =
+    open FSharp.Compiler.Text
 
+    let equal (a: ISourceText) (b: ISourceText) =
+        let aLineCount = a.GetLineCount()
+
+        aLineCount = b.GetLineCount()
+        && Array.init aLineCount id
+           |> Array.forall (fun i -> a.GetLineString i = b.GetLineString i)
+
+    let toContentStrings (sourceText: ISourceText) =
+        [| for i in 0 .. sourceText.GetLineCount() - 1 do
+               yield sourceText.GetLineString i |]
+
+module Headless =
+    open Avalonia
+    open Avalonia.Headless
+    open Avalonia.Themes.Fluent
+
+    type App() =
+        inherit Application()
+
+        override this.Initialize() = this.Styles.Add(FluentTheme())
+
+    let session = HeadlessUnitTestSession.StartNew(typeof<App>)
+
+    do AppDomain.CurrentDomain.ProcessExit.Add(fun _ -> session.Dispose())
+
+module Helper =
+    open System.Collections.Concurrent
+    open FSharp.Compiler.Text
+
+    let private contentDic = ConcurrentDictionary<string, ISourceText>()
+    let private service = new AnalyzerService()
+    do AppDomain.CurrentDomain.ProcessExit.Add(fun _ -> (service :> IDisposable).Dispose())
+
+    let tryPostAsync (token: CancellationToken) (fileName: string) (sourceText: ISourceText) =
+        async {
+            let sourceText =
+                match contentDic.TryGetValue(fileName) with
+                | true, oldSourceText ->
+                    if ISourceText.equal oldSourceText sourceText then
+                        None
+                    else
+                        contentDic.TryUpdate(fileName, sourceText, oldSourceText) |> ignore
+                        Some sourceText
+                | false, _ ->
+                    contentDic.TryAdd(fileName, sourceText) |> ignore
+                    Some sourceText
+
+            match sourceText with
+            | Some sourceText ->
+                do!
+                    ISourceText.toContentStrings sourceText
+                    |> Msg.create fileName
+                    |> (service :> IAnalyzerService).PostAsync token
+            | None -> return ()
+        }
 
 let private nl = Environment.NewLine
 
@@ -93,8 +145,6 @@ let private nl = Environment.NewLine
 /// This is used to realize LiveView.
 [<EditorAnalyzer "FuncUiAnalyzer">]
 let funcUiAnalyzer: EditorContext -> Async<Message list> =
-    SkiaPlatform.Initialize()
-
     fun (ctx) ->
         match ctx.CheckFileResults, ctx.TypedTree with
         | Some checkResults, Some typedTree ->
@@ -105,49 +155,50 @@ let funcUiAnalyzer: EditorContext -> Async<Message list> =
 
                 let! token = Async.CancellationToken
 
-                typedTree.Declarations
-                |> List.iter (
-                    FuncUIAnalysis.visitDeclaration
-                        { OnLivePreviewFunc = fun v vs -> livePreviewFuncs.Add v.FullName
-                          OnInvalidLivePreviewFunc =
-                            fun v vs ->
-                                errorMessages.Add
-                                    { Type = "FuncUi analyzer"
-                                      Message = "LivePreview must be unit -> 'a"
-                                      Code = "OV001"
-                                      Severity = Severity.Error
-                                      Range = v.DeclarationLocation
-                                      Fixes = [] }
-                          OnInvalidStringCall =
-                            fun ex range m typeArgs argExprs ->
-                                errorMessages.Add
-                                    { Type = "FuncUi analyzer"
-                                      Message = $"{ex.GetType().Name}:{ex.Message}"
-                                      Code = "OV002"
-                                      Severity = Severity.Error
-                                      Range = range
-                                      Fixes = [] }
-                          OnNotSuppurtPattern =
-                            fun ex e ->
-                                notSuppurtPatternMessages.Add
-                                    { Type = "FuncUi analyzer"
-                                      Message = $"FuncUiAnalyzer does not support this pattern.{nl}{ex.Message}"
-                                      Code = "OV000"
-                                      Severity = Severity.Warning
-                                      Range = e.Range
-                                      Fixes = [] } }
-                )
+                let hanlder: FuncUIAnalysis.FuncUIAnalysisHander =
+                    { OnLivePreviewFunc = fun v vs -> livePreviewFuncs.Add v.FullName
+                      OnInvalidLivePreviewFunc =
+                        fun v vs ->
+                            errorMessages.Add
+                                { Type = "FuncUi analyzer"
+                                  Message = "LivePreview must be unit -> 'a"
+                                  Code = "OV001"
+                                  Severity = Severity.Error
+                                  Range = v.DeclarationLocation
+                                  Fixes = [] }
+                      OnInvalidStringCall =
+                        fun ex range m typeArgs argExprs ->
+                            errorMessages.Add
+                                { Type = "FuncUi analyzer"
+                                  Message = $"{ex.GetType().Name}:{ex.Message}"
+                                  Code = "OV002"
+                                  Severity = Severity.Error
+                                  Range = range
+                                  Fixes = [] }
+                      OnNotSuppurtPattern =
+                        fun ex e ->
+                            notSuppurtPatternMessages.Add
+                                { Type = "FuncUi analyzer"
+                                  Message = $"FuncUiAnalyzer does not support this pattern.{nl}{ex.Message}"
+                                  Code = "OV000"
+                                  Severity = Severity.Warning
+                                  Range = e.Range
+                                  Fixes = [] } }
+
+                do!
+                    Headless.session.Dispatch(
+                        (fun () -> typedTree.Declarations |> List.iter (FuncUIAnalysis.visitDeclaration hanlder)),
+                        token
+                    )
+                    |> Async.AwaitTask
+
 
                 if
                     Seq.isEmpty errorMessages
                     && Seq.isEmpty notSuppurtPatternMessages
                     && not (Seq.isEmpty livePreviewFuncs)
                 then
-                    let contents =
-                        [| for i in 0 .. ctx.SourceText.GetLineCount() - 1 do
-                               yield ctx.SourceText.GetLineString i |]
-
-                    do! Msg.create ctx.FileName contents |> service.PostAsync token
+                    do! Helper.tryPostAsync token ctx.FileName ctx.SourceText
 
                 return List.distinct [ yield! errorMessages; yield! notSuppurtPatternMessages ]
             }

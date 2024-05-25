@@ -1,4 +1,5 @@
-Avalonia.Desktop
+Avalonia.Headless
+Avalonia.Themes.Fluent
 Avalonia.FuncUI
 FSharp.Analyzers.SDK copy_local: false
 Argu
