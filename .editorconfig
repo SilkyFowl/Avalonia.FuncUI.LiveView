@@ -7,5 +7,5 @@ charset=utf-8
 trim_trailing_whitespace=true
 insert_final_newline=false
 
-[*.{fs,fsx}]
+[*{View,Sample}.{fs,fsx}]
 fsharp_experimental_elmish=true

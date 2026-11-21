@@ -15,10 +15,12 @@ module ``No contain DU`` =
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
 
         }
 
@@ -29,10 +31,12 @@ module ``No contain DU`` =
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 1
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 1
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -42,10 +46,12 @@ module ``No contain DU`` =
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 1
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 1
+                    notSuppurtPatternCount = 0
+                }
         }
 
 
@@ -53,14 +59,17 @@ module ``No contain DU`` =
     [<Fact>]
     let `` a lidLivePreviewFunc and a invalidStringCall`` () =
         task {
-            let! results = Simple.lidLivePreviewFuncAndInvalidStringCall |> runFuncUIAnalysisAsync
+            let! results =
+                Simple.lidLivePreviewFuncAndInvalidStringCall |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 1
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 1
+                    notSuppurtPatternCount = 0
+                }
         }
 
 
@@ -90,66 +99,81 @@ module Foo
     [<Fact>]
     let ``All value case DU singleCase`` () =
         task {
-            let! results = AllValueCaseDU.singleCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AllValueCaseDU.singleCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``All value case DU singleCase with livePreviewFunc`` () =
         task {
-            let! results = AllValueCaseDU.singleCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AllValueCaseDU.singleCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``All value case DU multiCase`` () =
         task {
-            let! results = AllValueCaseDU.multiCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AllValueCaseDU.multiCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``All value case DU multiCase with livePreviewFunc`` () =
         task {
-            let! results = AllValueCaseDU.multiCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AllValueCaseDU.multiCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``All value case DU namedValueCase`` () =
         task {
-            let! results = AllValueCaseDU.namedValueCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AllValueCaseDU.namedValueCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -162,10 +186,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -178,10 +204,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -194,10 +222,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -210,10 +240,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -226,10 +258,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
 
@@ -243,10 +277,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -259,10 +295,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -275,10 +313,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -291,75 +331,92 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``Any no value case DU singleCase`` () =
         task {
-            let! results = AnyNoValueCaseDU.singleCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AnyNoValueCaseDU.singleCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``Any no value case DU singleCase with livePreviewFunc`` () =
         task {
-            let! results = AnyNoValueCaseDU.singleCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AnyNoValueCaseDU.singleCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``Any no value case DU multiCase`` () =
         task {
-            let! results = AnyNoValueCaseDU.multiCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AnyNoValueCaseDU.multiCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``Any no value case DU multiCase with livePreviewFunc`` () =
         task {
-            let! results = AnyNoValueCaseDU.multiCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AnyNoValueCaseDU.multiCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``Any no value case DU genericCase`` () =
         task {
-            let! results = AnyNoValueCaseDU.genericCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AnyNoValueCaseDU.genericCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -372,10 +429,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
 module ``DU is in end of code`` =
@@ -404,53 +463,65 @@ module Foo
     [<Fact>]
     let ``All value case DU singleCase`` () =
         task {
-            let! results = AllValueCaseDU.singleCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AllValueCaseDU.singleCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``All value case DU singleCase with livePreviewFunc`` () =
         task {
-            let! results = AllValueCaseDU.singleCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AllValueCaseDU.singleCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``All value case DU multiCase`` () =
         task {
-            let! results = AllValueCaseDU.multiCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AllValueCaseDU.multiCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``All value case DU multiCase with livePreviewFunc`` () =
         task {
-            let! results = AllValueCaseDU.multiCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AllValueCaseDU.multiCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
 
@@ -464,10 +535,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -480,10 +553,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -496,10 +571,12 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -512,76 +589,93 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
 
     [<Fact>]
     let ``Any no value case DU singleCase`` () =
         task {
-            let! results = AnyNoValueCaseDU.singleCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AnyNoValueCaseDU.singleCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``Any no value case DU singleCase with livePreviewFunc`` () =
         task {
-            let! results = AnyNoValueCaseDU.singleCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AnyNoValueCaseDU.singleCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``Any no value case DU multiCase`` () =
         task {
-            let! results = AnyNoValueCaseDU.multiCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AnyNoValueCaseDU.multiCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``Any no value case DU multiCase with livePreviewFunc`` () =
         task {
-            let! results = AnyNoValueCaseDU.multiCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AnyNoValueCaseDU.multiCase |> snipWithLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
     let ``Any no value case DU genericCase`` () =
         task {
-            let! results = AnyNoValueCaseDU.genericCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
+            let! results =
+                AnyNoValueCaseDU.genericCase |> snipNoLivePreviewFunc |> runFuncUIAnalysisAsync
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 0
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 0
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }
 
     [<Fact>]
@@ -594,8 +688,10 @@ module Foo
 
             FuncUIAnalysisResult.count results
             |> shouldEqual
-                { livePreviewFuncCount = 1
-                  invalidLivePreviewFuncCount = 0
-                  invalidStringCallCount = 0
-                  notSuppurtPatternCount = 0 }
+                {
+                    livePreviewFuncCount = 1
+                    invalidLivePreviewFuncCount = 0
+                    invalidStringCallCount = 0
+                    notSuppurtPatternCount = 0
+                }
         }

@@ -77,7 +77,10 @@ let create (diagnostics: Diagnostic list) attrs =
                                             TextBlock.create [
                                                 let errorNumber = diagnostic.ErrorNumber.ErrorNumberText
 
-                                                let { Range = { Start = { Line = ln; Column = col } } } = diagnostic
+                                                let {
+                                                        Range = { Start = { Line = ln; Column = col } }
+                                                    } =
+                                                    diagnostic
 
                                                 TextBlock.text $"{errorNumber} [Ln %d{ln}, Col %d{col}]"
                                                 TextBlock.verticalAlignment VerticalAlignment.Center
@@ -110,47 +113,71 @@ let create (diagnostics: Diagnostic list) attrs =
 [<LivePreview>]
 let preview () =
     create [
-        { ErrorNumber =
-            { ErrorNumber = 123
-              ErrorNumberPrefix = "FC" }
-          Range =
-            { FileName = "test.fs"
-              Start = { Line = 10; Column = 1 }
-              End = { Line = 12; Column = 8 } }
-          Severity = DiagnosticSeverity.Error
-          Message =
-            "This is a long test error message. The value 'foo' is not defined. Maybe you want one of the following: 'bar', 'baz', 'qux'."
-          Subcategory = "TEST" }
-        { ErrorNumber =
-            { ErrorNumber = 456
-              ErrorNumberPrefix = "FC" }
-          Range =
-            { FileName = "test.fs"
-              Start = { Line = 14; Column = 1 }
-              End = { Line = 16; Column = 8 } }
-          Severity = DiagnosticSeverity.Warning
-          Message = "This is a test warning message."
-          Subcategory = "TEST" }
-        { ErrorNumber =
-            { ErrorNumber = 789
-              ErrorNumberPrefix = "FC" }
-          Range =
-            { FileName = "test.fs"
-              Start = { Line = 18; Column = 1 }
-              End = { Line = 20; Column = 8 } }
-          Severity = DiagnosticSeverity.Info
-          Message = "This is a test info message."
-          Subcategory = "TEST" }
-        { ErrorNumber =
-            { ErrorNumber = 123
-              ErrorNumberPrefix = "FC" }
-          Range =
-            { FileName = "test.fs"
-              Start = { Line = 22; Column = 1 }
-              End = { Line = 24; Column = 8 } }
-          Severity = DiagnosticSeverity.Hidden
-          Message = "This is a test hidden message."
-          Subcategory = "TEST" }
+        {
+            ErrorNumber =
+                {
+                    ErrorNumber = 123
+                    ErrorNumberPrefix = "FC"
+                }
+            Range =
+                {
+                    FileName = "test.fs"
+                    Start = { Line = 10; Column = 1 }
+                    End = { Line = 12; Column = 8 }
+                }
+            Severity = DiagnosticSeverity.Error
+            Message =
+                "This is a long test error message. The value 'foo' is not defined. Maybe you want one of the following: 'bar', 'baz', 'qux'."
+            Subcategory = "TEST"
+        }
+        {
+            ErrorNumber =
+                {
+                    ErrorNumber = 456
+                    ErrorNumberPrefix = "FC"
+                }
+            Range =
+                {
+                    FileName = "test.fs"
+                    Start = { Line = 14; Column = 1 }
+                    End = { Line = 16; Column = 8 }
+                }
+            Severity = DiagnosticSeverity.Warning
+            Message = "This is a test warning message."
+            Subcategory = "TEST"
+        }
+        {
+            ErrorNumber =
+                {
+                    ErrorNumber = 789
+                    ErrorNumberPrefix = "FC"
+                }
+            Range =
+                {
+                    FileName = "test.fs"
+                    Start = { Line = 18; Column = 1 }
+                    End = { Line = 20; Column = 8 }
+                }
+            Severity = DiagnosticSeverity.Info
+            Message = "This is a test info message."
+            Subcategory = "TEST"
+        }
+        {
+            ErrorNumber =
+                {
+                    ErrorNumber = 123
+                    ErrorNumberPrefix = "FC"
+                }
+            Range =
+                {
+                    FileName = "test.fs"
+                    Start = { Line = 22; Column = 1 }
+                    End = { Line = 24; Column = 8 }
+                }
+            Severity = DiagnosticSeverity.Hidden
+            Message = "This is a test hidden message."
+            Subcategory = "TEST"
+        }
     ] []
 
 #endif

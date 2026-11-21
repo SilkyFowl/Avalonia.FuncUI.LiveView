@@ -91,8 +91,10 @@ module ISourceText =
            |> Array.forall (fun i -> a.GetLineString i = b.GetLineString i)
 
     let toContentStrings (sourceText: ISourceText) =
-        [| for i in 0 .. sourceText.GetLineCount() - 1 do
-               yield sourceText.GetLineString i |]
+        [|
+            for i in 0 .. sourceText.GetLineCount() - 1 do
+                yield sourceText.GetLineString i
+        |]
 
 module Headless =
     open Avalonia
@@ -156,34 +158,42 @@ let funcUiAnalyzer: EditorContext -> Async<Message list> =
                 let! token = Async.CancellationToken
 
                 let hanlder: FuncUIAnalysis.FuncUIAnalysisHander =
-                    { OnLivePreviewFunc = fun v vs -> livePreviewFuncs.Add v.FullName
-                      OnInvalidLivePreviewFunc =
-                        fun v vs ->
-                            errorMessages.Add
-                                { Type = "FuncUi analyzer"
-                                  Message = "LivePreview must be unit -> 'a"
-                                  Code = "OV001"
-                                  Severity = Severity.Error
-                                  Range = v.DeclarationLocation
-                                  Fixes = [] }
-                      OnInvalidStringCall =
-                        fun ex range m typeArgs argExprs ->
-                            errorMessages.Add
-                                { Type = "FuncUi analyzer"
-                                  Message = $"{ex.GetType().Name}:{ex.Message}"
-                                  Code = "OV002"
-                                  Severity = Severity.Error
-                                  Range = range
-                                  Fixes = [] }
-                      OnNotSuppurtPattern =
-                        fun ex e ->
-                            notSuppurtPatternMessages.Add
-                                { Type = "FuncUi analyzer"
-                                  Message = $"FuncUiAnalyzer does not support this pattern.{nl}{ex.Message}"
-                                  Code = "OV000"
-                                  Severity = Severity.Warning
-                                  Range = e.Range
-                                  Fixes = [] } }
+                    {
+                        OnLivePreviewFunc = fun v vs -> livePreviewFuncs.Add v.FullName
+                        OnInvalidLivePreviewFunc =
+                            fun v vs ->
+                                errorMessages.Add
+                                    {
+                                        Type = "FuncUi analyzer"
+                                        Message = "LivePreview must be unit -> 'a"
+                                        Code = "OV001"
+                                        Severity = Severity.Error
+                                        Range = v.DeclarationLocation
+                                        Fixes = []
+                                    }
+                        OnInvalidStringCall =
+                            fun ex range m typeArgs argExprs ->
+                                errorMessages.Add
+                                    {
+                                        Type = "FuncUi analyzer"
+                                        Message = $"{ex.GetType().Name}:{ex.Message}"
+                                        Code = "OV002"
+                                        Severity = Severity.Error
+                                        Range = range
+                                        Fixes = []
+                                    }
+                        OnNotSuppurtPattern =
+                            fun ex e ->
+                                notSuppurtPatternMessages.Add
+                                    {
+                                        Type = "FuncUi analyzer"
+                                        Message = $"FuncUiAnalyzer does not support this pattern.{nl}{ex.Message}"
+                                        Code = "OV000"
+                                        Severity = Severity.Warning
+                                        Range = e.Range
+                                        Fixes = []
+                                    }
+                    }
 
                 do!
                     Headless.session.Dispatch(

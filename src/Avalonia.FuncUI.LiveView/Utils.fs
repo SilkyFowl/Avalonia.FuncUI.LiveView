@@ -16,7 +16,8 @@ module Disposables =
         { new IDisposable with
             member _.Dispose() =
                 for x in xs do
-                    x.Dispose() }
+                    x.Dispose()
+        }
 
 module IO =
     open System.IO
@@ -49,15 +50,16 @@ module Config =
 
             (new StringBuilder(), pairwised)
             ||> List.fold (fun sb (prev, curr) ->
-                sb.Append [|
-                    if sb.Length = 0 then
-                        Char.ToUpper prev
+                sb.Append
+                    [|
+                        if sb.Length = 0 then
+                            Char.ToUpper prev
 
-                    if not (Char.IsUpper prev) && Char.IsUpper curr then
-                        '_'
+                        if not (Char.IsUpper prev) && Char.IsUpper curr then
+                            '_'
 
-                    Char.ToUpper curr
-                |])
+                        Char.ToUpper curr
+                    |])
             |> fun sb -> sb.ToString()
 
 
@@ -90,8 +92,10 @@ module Config =
             match pathEnvVar, targetFrameworkEnvVar with
             | Some path, Some targetFramework ->
                 Some
-                    { Path = path
-                      TargetFramework = targetFramework }
+                    {
+                        Path = path
+                        TargetFramework = targetFramework
+                    }
             | _ -> None
 
         { WatichingProjectInfo = info }
@@ -140,12 +144,13 @@ module Watcher =
 
     let watcherContext =
         let dllPath =
-            Path.Combine [|
-                Path.GetDirectoryName typeof<IWatcherService>.Assembly.Location
-                "plugins"
-                "watcher"
-                "Avalonia.FuncUI.LiveView.Watcher.dll"
-            |]
+            Path.Combine
+                [|
+                    Path.GetDirectoryName typeof<IWatcherService>.Assembly.Location
+                    "plugins"
+                    "watcher"
+                    "Avalonia.FuncUI.LiveView.Watcher.dll"
+                |]
 
         new Plugin.PluginLoadContext(dllPath)
 

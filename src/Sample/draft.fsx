@@ -35,44 +35,50 @@ module Counter =
 
                 ctx.attrs attrs
 
-                DockPanel.create [
-                    DockPanel.verticalAlignment VerticalAlignment.Center
-                    DockPanel.horizontalAlignment HorizontalAlignment.Center
+                DockPanel.create
+                    [
+                        DockPanel.verticalAlignment VerticalAlignment.Center
+                        DockPanel.horizontalAlignment HorizontalAlignment.Center
 
-                    DockPanel.children [
-                        Button.create [
-                            Button.width 64
-                            Button.horizontalAlignment HorizontalAlignment.Center
-                            Button.horizontalContentAlignment HorizontalAlignment.Center
-                            Button.content "Reset"
-                            Button.onClick (fun _ -> state.Set 0)
-                            Button.dock Dock.Bottom
-                        ]
-                        Button.create [
-                            Button.width 64
-                            Button.horizontalAlignment HorizontalAlignment.Center
-                            Button.horizontalContentAlignment HorizontalAlignment.Center
-                            Button.content "-"
-                            Button.onClick (fun _ -> state.Current - rnd.Next(1, 10) |> state.Set)
-                            Button.dock Dock.Bottom
-                        ]
-                        Button.create [
-                            Button.width 64
-                            Button.horizontalAlignment HorizontalAlignment.Center
-                            Button.horizontalContentAlignment HorizontalAlignment.Center
-                            Button.content "+"
-                            Button.onClick (fun _ -> state.Current + 10 |> state.Set)
-                            Button.dock Dock.Bottom
-                        ]
-                        TextBlock.create [
-                            TextBlock.dock Dock.Top
-                            TextBlock.fontSize 48.0
-                            TextBlock.foreground "Gray"
-                            TextBlock.horizontalAlignment HorizontalAlignment.Center
-                            TextBlock.text (fNum state.Current |> string)
-                        ]
+                        DockPanel.children
+                            [
+                                Button.create
+                                    [
+                                        Button.width 64
+                                        Button.horizontalAlignment HorizontalAlignment.Center
+                                        Button.horizontalContentAlignment HorizontalAlignment.Center
+                                        Button.content "Reset"
+                                        Button.onClick (fun _ -> state.Set 0)
+                                        Button.dock Dock.Bottom
+                                    ]
+                                Button.create
+                                    [
+                                        Button.width 64
+                                        Button.horizontalAlignment HorizontalAlignment.Center
+                                        Button.horizontalContentAlignment HorizontalAlignment.Center
+                                        Button.content "-"
+                                        Button.onClick (fun _ -> state.Current - rnd.Next(1, 10) |> state.Set)
+                                        Button.dock Dock.Bottom
+                                    ]
+                                Button.create
+                                    [
+                                        Button.width 64
+                                        Button.horizontalAlignment HorizontalAlignment.Center
+                                        Button.horizontalContentAlignment HorizontalAlignment.Center
+                                        Button.content "+"
+                                        Button.onClick (fun _ -> state.Current + 10 |> state.Set)
+                                        Button.dock Dock.Bottom
+                                    ]
+                                TextBlock.create
+                                    [
+                                        TextBlock.dock Dock.Top
+                                        TextBlock.fontSize 48.0
+                                        TextBlock.foreground "Gray"
+                                        TextBlock.horizontalAlignment HorizontalAlignment.Center
+                                        TextBlock.text (fNum state.Current |> string)
+                                    ]
+                            ]
                     ]
-                ]
         )
 
     [<LivePreview>]

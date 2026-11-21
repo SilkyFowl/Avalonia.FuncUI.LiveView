@@ -52,19 +52,21 @@ module FsiSession =
         let errStream = new StringWriter(new StringBuilder())
 
         let argv =
-            [| "fsi.exe"
-               "--noninteractive"
-               "--nologo"
-               "--gui-"
-               "--debug+"
-               "--shadowcopyreferences+"
-               "-d:DEBUG"
-               "-d:LIVEPREVIEW"
-               for refSource in projectInfo.ReferenceSources do
-                   $"-r:{refSource.Path}"
-               $"-r:{projectInfo.TargetPath}" |]
-        
-        
+            [|
+                "fsi.exe"
+                "--noninteractive"
+                "--nologo"
+                "--gui-"
+                "--debug+"
+                "--shadowcopyreferences+"
+                "-d:DEBUG"
+                "-d:LIVEPREVIEW"
+                for refSource in projectInfo.ReferenceSources do
+                    $"-r:{refSource.Path}"
+                $"-r:{projectInfo.TargetPath}"
+            |]
+
+
         // TODO: The collectible parameter is not working. implementation of FSI-generated unloads will wait until after this issue is resolved.
         // https://github.com/dotnet/fsharp/issues/15669
         FsiEvaluationSession.Create(fsiConfig, argv, inStream, outStream, errStream, true)

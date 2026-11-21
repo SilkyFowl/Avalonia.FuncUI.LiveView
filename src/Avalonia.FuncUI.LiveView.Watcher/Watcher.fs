@@ -37,30 +37,46 @@ module internal Diagnostic =
     open FSharp.Compiler.Text
 
     let ofFsharpDiagnostic (diagnostic: FSharpDiagnostic) : Watcher.Diagnostic =
-        { Range =
-            { FileName = diagnostic.FileName
-              Start =
-                { Line = diagnostic.StartLine
-                  Column = diagnostic.StartColumn }
-              End =
-                { Line = diagnostic.EndLine
-                  Column = diagnostic.EndColumn } }
-          Severity = DiagnosticSeverity.ofFsharpDiagnosticSererity diagnostic.Severity
-          Message = diagnostic.Message
-          Subcategory = diagnostic.Subcategory
-          ErrorNumber =
-            { ErrorNumber = diagnostic.ErrorNumber
-              ErrorNumberPrefix = diagnostic.ErrorNumberPrefix } }
+        {
+            Range =
+                {
+                    FileName = diagnostic.FileName
+                    Start =
+                        {
+                            Line = diagnostic.StartLine
+                            Column = diagnostic.StartColumn
+                        }
+                    End =
+                        {
+                            Line = diagnostic.EndLine
+                            Column = diagnostic.EndColumn
+                        }
+                }
+            Severity = DiagnosticSeverity.ofFsharpDiagnosticSererity diagnostic.Severity
+            Message = diagnostic.Message
+            Subcategory = diagnostic.Subcategory
+            ErrorNumber =
+                {
+                    ErrorNumber = diagnostic.ErrorNumber
+                    ErrorNumberPrefix = diagnostic.ErrorNumberPrefix
+                }
+        }
 
 
     let toFsharpDiagnostic (diagnostic: Watcher.Diagnostic) : FSharpDiagnostic =
         let severity = DiagnosticSeverity.toFsharpDiagnosticSererity diagnostic.Severity
 
         let range =
-            let { Range = { FileName = fileName
-                            Start = { Line = startLine
-                                      Column = startColumn }
-                            End = { Line = endLine; Column = endColumn } } } =
+            let {
+                    Range = {
+                                FileName = fileName
+                                Start = {
+                                            Line = startLine
+                                            Column = startColumn
+                                        }
+                                End = { Line = endLine; Column = endColumn }
+                            }
+                } =
                 diagnostic
 
             let startPos = Position.mkPos startLine startColumn
@@ -97,11 +113,13 @@ module Watcher =
 
         /// target assembly path to load assembly dynamically.
         let watchPaths =
-            [ info.TargetPath
-              yield!
-                  info.ReferenceSources
-                  |> List.filter (fun x -> x.ReferenceSourceTarget = "ProjectReference")
-                  |> List.map (fun x -> x.Path) ]
+            [
+                info.TargetPath
+                yield!
+                    info.ReferenceSources
+                    |> List.filter (fun x -> x.ReferenceSourceTarget = "ProjectReference")
+                    |> List.map (fun x -> x.Path)
+            ]
 
         /// loaded assembly cache.
         let loadedAssemblyDictionary =
@@ -254,17 +272,21 @@ module Watcher =
                                     logDebug $"eval {msg.FullName} succeeded"
 
                                     Ok
-                                        { msg = msg
-                                          previewFuncs = previewFuncs
-                                          warnings = warnings }
+                                        {
+                                            msg = msg
+                                            previewFuncs = previewFuncs
+                                            warnings = warnings
+                                        }
                                     |> evalResultEvent.Trigger
                                 | Choice2Of2 ex ->
                                     logErr $"{typeof<Service>} failed: {ex}"
 
                                     Error
-                                        { msg = msg
-                                          error = ex
-                                          warnings = warnings }
+                                        {
+                                            msg = msg
+                                            error = ex
+                                            warnings = warnings
+                                        }
                                     |> evalResultEvent.Trigger
                             | Some projectInfo, Some fsi, ProjectAssemblyUpdated fullPath ->
                                 logDebug $"project assembly updated: {fullPath}"

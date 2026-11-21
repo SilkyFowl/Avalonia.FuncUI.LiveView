@@ -159,7 +159,8 @@ type Server(?socketNameSuffix) =
 
                     use _ =
                         { new IDisposable with
-                            member _.Dispose() = client.Shutdown(SocketShutdown.Both) }
+                            member _.Dispose() = client.Shutdown(SocketShutdown.Both)
+                        }
 
                     logInfo "Client connected."
 
@@ -198,6 +199,7 @@ type Server(?socketNameSuffix) =
             cts.Dispose()
 
 open Protocol
+
 module Client =
 
     let create () : IClient = new Client()

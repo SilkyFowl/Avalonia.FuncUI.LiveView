@@ -24,14 +24,24 @@ let projectUrl = $"https://github.com/{gitUserName}/Avalonia.FuncUI.LiveView"
 let release = ReleaseNotes.load "RELEASE_NOTES.md"
 
 type ProjSetting =
-    { Name: string }
+    {
+        Name: string
+    }
 
     member this.Path = srcPath @@ this.Name
     member this.PackageId = $"{gitUserName}.{this.Name}"
 
-let analyzerProjSetting = { Name = "Avalonia.FuncUI.LiveView.Analyzer" }
+let analyzerProjSetting =
+    {
+        Name = "Avalonia.FuncUI.LiveView.Analyzer"
+    }
+
 let liveViewProjSetting = { Name = "Avalonia.FuncUI.LiveView" }
-let liveViewCliProjSetting = { Name = "Avalonia.FuncUI.LiveView.Cli" }
+
+let liveViewCliProjSetting =
+    {
+        Name = "Avalonia.FuncUI.LiveView.Cli"
+    }
 
 
 module Proc =
@@ -129,7 +139,9 @@ let initTargets () =
                 MSBuildParams =
                     { p.MSBuildParams with
                         Targets = [ "Clean" ]
-                        Properties = [ "Configuration", "Debug" ] } }))
+                        Properties = [ "Configuration", "Debug" ]
+                    }
+            }))
 
     Target.create "CleanRelease" (fun _ ->
         slnPath
@@ -138,7 +150,9 @@ let initTargets () =
                 MSBuildParams =
                     { p.MSBuildParams with
                         Targets = [ "Clean" ]
-                        Properties = [ "Configuration", "Release" ] } }))
+                        Properties = [ "Configuration", "Release" ]
+                    }
+            }))
 
     Target.create "CleanOutput" (fun _ -> !!outputPath |> Shell.cleanDirs)
 
@@ -147,20 +161,23 @@ let initTargets () =
         slnPath
         |> DotNet.build (fun setParams ->
             { setParams with
-                Configuration = DotNet.Debug }))
+                Configuration = DotNet.Debug
+            }))
 
     Target.create "BuildRelease" (fun _ ->
         slnPath
         |> DotNet.build (fun setParams ->
             { setParams with
-                Configuration = DotNet.Release }))
+                Configuration = DotNet.Release
+            }))
 
     Target.create "TestRelease" (fun _ ->
         slnPath
         |> DotNet.test (fun p ->
             { p with
                 NoBuild = true
-                Configuration = DotNet.BuildConfiguration.Release }))
+                Configuration = DotNet.BuildConfiguration.Release
+            }))
 
     Target.create "UninstallAnalyerAsLocalTool" (fun _ ->
         let packageId = analyzerProjSetting.PackageId
@@ -193,7 +210,9 @@ let initTargets () =
                 Configuration = DotNet.Release
                 MSBuildParams =
                     { p.MSBuildParams with
-                        Properties = [ "GeneratePackageOnBuild", "true" ] } }))
+                        Properties = [ "GeneratePackageOnBuild", "true" ]
+                    }
+            }))
 
     Target.create "ClearLocalAnalyzer" (fun _ ->
         let analyzaer =
@@ -289,14 +308,18 @@ let initTargets () =
     "SetLocalAnalyzer" <== [ "ClearLocalAnalyzer" ]
 
     "ReInstallAnalyerAsLocalTool"
-    <== [ "InstallAnalyerAsLocalTool"
-          "UninstallAnalyerAsLocalTool"
-          "ClearAnalyerNugetGlobalPackagesCache" ]
+    <== [
+        "InstallAnalyerAsLocalTool"
+        "UninstallAnalyerAsLocalTool"
+        "ClearAnalyerNugetGlobalPackagesCache"
+    ]
 
     "ReinstallLiveViewCliAsLocalTool"
-    <== [ "InstallLiveViewCliAsLocalTool"
-          "UninstallLiveViewCliAsLocalTool"
-          "ClearLiveViewCliNugetGlobalPackagesCache" ]
+    <== [
+        "InstallLiveViewCliAsLocalTool"
+        "UninstallLiveViewCliAsLocalTool"
+        "ClearLiveViewCliNugetGlobalPackagesCache"
+    ]
 
     "PackAndSetLocalAnalyzer"
     <== [ "Pack"; "SetLocalAnalyzer"; "ReinstallLiveViewCliAsLocalTool" ]

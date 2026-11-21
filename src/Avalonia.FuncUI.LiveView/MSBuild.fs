@@ -12,7 +12,7 @@ module MSBuildLocator =
     let register () =
         let visualStudioInstances = MSBuildLocator.QueryVisualStudioInstances()
         let instance = visualStudioInstances |> Seq.maxBy (fun i -> i.Version)
-        
+
         if MSBuildLocator.CanRegister && (not MSBuildLocator.IsRegistered) then
             MSBuildLocator.RegisterInstance(instance)
 
@@ -47,13 +47,14 @@ module ProjectInfo =
             let projectPath = Path.GetFullPath projectPath
 
             let targetFrameworks =
-                List.distinct [
-                    for p in ProjectRootElement.Open(projectPath).Properties do
-                        if p.Name = "TargetFramework" && p.Value <> "" then
-                            p.Value
-                        else if p.Name = "TargetFrameworks" then
-                            yield! p.Value.Split(';')
-                ]
+                List.distinct
+                    [
+                        for p in ProjectRootElement.Open(projectPath).Properties do
+                            if p.Name = "TargetFramework" && p.Value <> "" then
+                                p.Value
+                            else if p.Name = "TargetFrameworks" then
+                                yield! p.Value.Split(';')
+                    ]
 
             let loadedProjSamePath =
                 ProjectCollection.GlobalProjectCollection.LoadedProjects
@@ -61,31 +62,37 @@ module ProjectInfo =
                 |> Seq.toList
 
             let baseGlobalProps =
-                [ let combine fileName =
-                      System.IO.Path.Combine [| System.AppDomain.CurrentDomain.BaseDirectory; fileName |]
+                [
+                    let combine fileName =
+                        System.IO.Path.Combine [| System.AppDomain.CurrentDomain.BaseDirectory; fileName |]
 
-                  "DOTNET_CLI_UI_LANGUAGE", "en-us"
-                  "CustomAfterMicrosoftCommonProps", combine "CaptureCompile.props" ]
+                    "DOTNET_CLI_UI_LANGUAGE", "en-us"
+                    "CustomAfterMicrosoftCommonProps", combine "CaptureCompile.props"
+                ]
 
             let projs =
-                [ for targetFramework in targetFrameworks do
-                      let globalProps = [ yield! baseGlobalProps; "TargetFramework", targetFramework ]
+                [
+                    for targetFramework in targetFrameworks do
+                        let globalProps = [ yield! baseGlobalProps; "TargetFramework", targetFramework ]
 
-                      loadedProjSamePath
-                      |> List.tryFind (fun p ->
-                          p.GlobalProperties.Count = List.length globalProps
-                          && globalProps
-                             |> List.forall (fun (key, value) ->
-                                 p.GlobalProperties.ContainsKey key && p.GlobalProperties[key] = value))
-                      |> Option.defaultWith (fun () -> load globalProps projectPath) ]
+                        loadedProjSamePath
+                        |> List.tryFind (fun p ->
+                            p.GlobalProperties.Count = List.length globalProps
+                            && globalProps
+                               |> List.forall (fun (key, value) ->
+                                   p.GlobalProperties.ContainsKey key && p.GlobalProperties[key] = value))
+                        |> Option.defaultWith (fun () -> load globalProps projectPath)
+                ]
 
-            [ for proj in projs do
-                  let projInstance = proj.CreateProjectInstance()
+            [
+                for proj in projs do
+                    let projInstance = proj.CreateProjectInstance()
 
-                  if projInstance.Build(target = "Compile", loggers = []) then
-                      Ok projInstance
-                  else
-                      Error "build failed" ]
+                    if projInstance.Build(target = "Compile", loggers = []) then
+                        Ok projInstance
+                    else
+                        Error "build failed"
+            ]
 
 
 
@@ -103,16 +110,20 @@ module ProjectInfo =
                 let referenceSourceTarget = i.GetMetadataValue("ReferenceSourceTarget")
                 let fusionName = i.GetMetadataValue("FusionName")
 
-                { Path = path
-                  ReferenceSourceTarget = referenceSourceTarget
-                  FusionName = fusionName })
+                {
+                    Path = path
+                    ReferenceSourceTarget = referenceSourceTarget
+                    FusionName = fusionName
+                })
             |> Seq.toList
 
-        { Name = name
-          ProjectDirectory = path
-          TargetPath = targetPath
-          TargetFramework = targetFramework
-          ReferenceSources = referenceSources }
+        {
+            Name = name
+            ProjectDirectory = path
+            TargetPath = targetPath
+            TargetFramework = targetFramework
+            ReferenceSources = referenceSources
+        }
 
     let loadFromProjFile (path: string) =
         Project.captureCompile path |> List.map (Result.map ofProject)

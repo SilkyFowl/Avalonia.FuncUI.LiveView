@@ -17,16 +17,13 @@ type App() =
         match this.ApplicationLifetime with
         | :? IClassicDesktopStyleApplicationLifetime as desktopLifetime ->
             desktopLifetime.MainWindow <-
-                MSBuildLocator.registerIfNotRegistered()
+                MSBuildLocator.registerIfNotRegistered ()
                 LiveViewWindow()
+
             this.AttachDevTools()
         | _ -> ()
 
 module Program =
     [<EntryPoint>]
     let main args =
-        AppBuilder
-            .Configure<App>()
-            .UsePlatformDetect()
-            .UseSkia()
-            .StartWithClassicDesktopLifetime(args)
+        AppBuilder.Configure<App>().UsePlatformDetect().UseSkia().StartWithClassicDesktopLifetime(args)

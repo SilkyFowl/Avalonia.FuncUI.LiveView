@@ -3,27 +3,35 @@ module Avalonia.FuncUI.LiveView.Types
 open System
 
 type ReferenceSource =
-    { Path: string
-      ReferenceSourceTarget: string
-      FusionName: string }
+    {
+        Path: string
+        ReferenceSourceTarget: string
+        FusionName: string
+    }
 
 type ProjectInfo =
-    { Name: string
-      ProjectDirectory: string
-      TargetPath: string
-      TargetFramework: string
-      ReferenceSources: ReferenceSource list }
+    {
+        Name: string
+        ProjectDirectory: string
+        TargetPath: string
+        TargetFramework: string
+        ReferenceSources: ReferenceSource list
+    }
 
 type Msg =
-    { FullName: string
-      Contents: string[]
-      Timestamp: DateTimeOffset }
+    {
+        FullName: string
+        Contents: string[]
+        Timestamp: DateTimeOffset
+    }
 
 module Msg =
     let create (fullName: string) (contents: string[]) =
-        { FullName = fullName
-          Contents = contents
-          Timestamp = DateTimeOffset.Now }
+        {
+            FullName = fullName
+            Contents = contents
+            Timestamp = DateTimeOffset.Now
+        }
 
 type LogMessage =
     | LogDebug of string
@@ -59,17 +67,21 @@ module Analyzer =
 
 module Watcher =
     type ErrorNumber =
-        { ErrorNumber: int
-          ErrorNumberPrefix: string }
+        {
+            ErrorNumber: int
+            ErrorNumberPrefix: string
+        }
 
         member this.ErrorNumberText = $"{this.ErrorNumberPrefix}{this.ErrorNumber}"
 
     type Position = { Line: int; Column: int }
 
     type Range =
-        { FileName: string
-          Start: Position
-          End: Position }
+        {
+            FileName: string
+            Start: Position
+            End: Position
+        }
 
     [<RequireQualifiedAccess>]
     type DiagnosticSeverity =
@@ -79,23 +91,29 @@ module Watcher =
         | Error
 
     type Diagnostic =
-        { Range: Range
-          Severity: DiagnosticSeverity
-          Message: string
-          Subcategory: string
-          ErrorNumber: ErrorNumber }
+        {
+            Range: Range
+            Severity: DiagnosticSeverity
+            Message: string
+            Subcategory: string
+            ErrorNumber: ErrorNumber
+        }
 
     type PreviewFunc = string * (unit -> obj)
 
     type PreviewFuncInfo =
-        { msg: Msg
-          previewFuncs: List<PreviewFunc>
-          warnings: Diagnostic list }
+        {
+            msg: Msg
+            previewFuncs: List<PreviewFunc>
+            warnings: Diagnostic list
+        }
 
     type EvalErrorInfo =
-        { msg: Msg
-          error: exn
-          warnings: Diagnostic list }
+        {
+            msg: Msg
+            error: exn
+            warnings: Diagnostic list
+        }
 
     type EvalResult = Result<PreviewFuncInfo, EvalErrorInfo>
 
@@ -113,8 +131,12 @@ module Watcher =
         abstract member OnLogMessage: IEvent<LogMessage>
 
 type Config =
-    { WatichingProjectInfo: WatichingProjectInfo option }
+    {
+        WatichingProjectInfo: WatichingProjectInfo option
+    }
 
 and WatichingProjectInfo =
-    { Path: string
-      TargetFramework: string }
+    {
+        Path: string
+        TargetFramework: string
+    }

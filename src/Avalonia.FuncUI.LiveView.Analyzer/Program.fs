@@ -63,6 +63,7 @@ module AnalyzerPath =
                 Path.GetRelativePath(homeDir, analyzerDir).Replace("\\", "/")
             else
                 analyzerDir.Replace("\\", "/")
+
         $"${{userHome}}/{result}"
 
     let printRelative relativeTo =

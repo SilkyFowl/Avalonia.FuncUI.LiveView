@@ -54,13 +54,16 @@ module FilePicker =
         }
 
     let openProjectOrSolutionFileAsync ctr =
-        openSimgleFileAsync ctr "Open Project or Solution" [
-            FilePickerFileType(
-                "MsBuild Project Or Solution File",
-                Patterns = [ "*.fsproj"; "*.csproj"; "*.sln" ],
-                AppleUniformTypeIdentifiers = [ "public.data" ]
-            )
-        ]
+        openSimgleFileAsync
+            ctr
+            "Open Project or Solution"
+            [
+                FilePickerFileType(
+                    "MsBuild Project Or Solution File",
+                    Patterns = [ "*.fsproj"; "*.csproj"; "*.sln" ],
+                    AppleUniformTypeIdentifiers = [ "public.data" ]
+                )
+            ]
 
 
 [<AutoOpen>]
@@ -133,7 +136,7 @@ module PathIconExt =
     open Avalonia.Controls
 
     type PathIcon with
-        static member create (attrs: IAttr<PathIcon> list) : IView<PathIcon> = ViewBuilder.Create<PathIcon>(attrs)
+        static member create(attrs: IAttr<PathIcon> list) : IView<PathIcon> = ViewBuilder.Create<PathIcon>(attrs)
 
 
         static member data<'t when 't :> PathIcon>(streamGeometry: StreamGeometry) =
@@ -141,7 +144,7 @@ module PathIconExt =
 
         static member data<'t when 't :> PathIcon>(dataStr: string) =
             StreamGeometry.Parse dataStr |> PathIcon.data
-        
+
 
 
 module StreamGeometry =

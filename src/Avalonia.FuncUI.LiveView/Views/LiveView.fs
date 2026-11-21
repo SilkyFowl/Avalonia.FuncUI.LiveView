@@ -60,7 +60,7 @@ let create () =
 
         let watcher = ctx.useStateLazy (Watcher.createService, false)
 
-        let logs = ctx.useStateLazy<LogMessage list> ((fun () -> []), false)
+        let logs = ctx.useStateLazy<LogMessage list>((fun () -> []), false)
 
         ctx.useEffect (
             (fun _ ->
@@ -74,9 +74,11 @@ let create () =
         )
 
         let props: WatchingProjectInfoView.Props =
-            { Watcher = watcher
-              Server = server
-              Log = fun msg -> logs.Set(msg :: logs.Current) }
+            {
+                Watcher = watcher
+                Server = server
+                Log = fun msg -> logs.Set(msg :: logs.Current)
+            }
 
         DockPanel.create [
             DockPanel.children [

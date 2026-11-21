@@ -49,23 +49,29 @@ type InvalidStringCalls = ResizeArray<exn * range * FSharpMemberOrFunctionOrValu
 type NotSuppurtPatterns = ResizeArray<Exception * FSharpExpr>
 
 type FuncUIAnalysisResult =
-    { livePreviewFuncs: LivePreviewFuncs
-      invalidLivePreviewFuncs: InvalidLivePreviewFuncs
-      invalidStringCalls: InvalidStringCalls
-      notSuppurtPatterns: NotSuppurtPatterns }
+    {
+        livePreviewFuncs: LivePreviewFuncs
+        invalidLivePreviewFuncs: InvalidLivePreviewFuncs
+        invalidStringCalls: InvalidStringCalls
+        notSuppurtPatterns: NotSuppurtPatterns
+    }
 
 type FuncUIAnalysisResultCount =
-    { livePreviewFuncCount: int
-      invalidLivePreviewFuncCount: int
-      invalidStringCallCount: int
-      notSuppurtPatternCount: int }
+    {
+        livePreviewFuncCount: int
+        invalidLivePreviewFuncCount: int
+        invalidStringCallCount: int
+        notSuppurtPatternCount: int
+    }
 
 module FuncUIAnalysisResult =
     let count (result: FuncUIAnalysisResult) =
-        { livePreviewFuncCount = result.livePreviewFuncs.Count
-          invalidLivePreviewFuncCount = result.invalidLivePreviewFuncs.Count
-          invalidStringCallCount = result.invalidStringCalls.Count
-          notSuppurtPatternCount = result.notSuppurtPatterns.Count }
+        {
+            livePreviewFuncCount = result.livePreviewFuncs.Count
+            invalidLivePreviewFuncCount = result.invalidLivePreviewFuncs.Count
+            invalidStringCallCount = result.invalidStringCalls.Count
+            notSuppurtPatternCount = result.notSuppurtPatterns.Count
+        }
 
 type FuncUIAnalysisService() =
     let checker: FSharpChecker = FSharpChecker.Create(keepAssemblyContents = true)
@@ -107,18 +113,22 @@ type FuncUIAnalysisService() =
             |> getDeclarations
             |> List.iter (
                 FuncUIAnalysis.visitDeclaration
-                    { OnLivePreviewFunc = fun v vs -> livePreviewFuncs.Add(v, vs)
-                      OnInvalidLivePreviewFunc = fun v vs -> invalidLivePreviewFuncs.Add(v, vs)
-                      OnInvalidStringCall =
-                        fun ex range m typeArgs argExprs -> invalidStringCalls.Add(ex, range, m, typeArgs, argExprs)
-                      OnNotSuppurtPattern = fun ex e -> notSuppurtPattern.Add(ex, e) }
+                    {
+                        OnLivePreviewFunc = fun v vs -> livePreviewFuncs.Add(v, vs)
+                        OnInvalidLivePreviewFunc = fun v vs -> invalidLivePreviewFuncs.Add(v, vs)
+                        OnInvalidStringCall =
+                            fun ex range m typeArgs argExprs -> invalidStringCalls.Add(ex, range, m, typeArgs, argExprs)
+                        OnNotSuppurtPattern = fun ex e -> notSuppurtPattern.Add(ex, e)
+                    }
             )
 
             return
-                { livePreviewFuncs = livePreviewFuncs
-                  invalidLivePreviewFuncs = invalidLivePreviewFuncs
-                  invalidStringCalls = invalidStringCalls
-                  notSuppurtPatterns = notSuppurtPattern }
+                {
+                    livePreviewFuncs = livePreviewFuncs
+                    invalidLivePreviewFuncs = invalidLivePreviewFuncs
+                    invalidStringCalls = invalidStringCalls
+                    notSuppurtPatterns = notSuppurtPattern
+                }
         }
 
 

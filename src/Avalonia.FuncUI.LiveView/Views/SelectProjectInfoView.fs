@@ -25,8 +25,12 @@ let create (log: LogMessage -> unit) onOpenSelectProject =
             ctx.useEffect (
                 (fun () ->
                     match configFromEnv.Current with
-                    | { WatichingProjectInfo = Some { Path = IO.FilePathString path & IO.MatchExtension @"\..+proj"
-                                                      TargetFramework = tf } } ->
+                    | {
+                          WatichingProjectInfo = Some {
+                                                          Path = IO.FilePathString path & IO.MatchExtension @"\..+proj"
+                                                          TargetFramework = tf
+                                                      }
+                      } ->
 
                         ProjectInfo.loadFromProjFile path
                         |> List.tryPick (function

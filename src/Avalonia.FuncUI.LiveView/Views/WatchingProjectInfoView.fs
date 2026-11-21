@@ -12,9 +12,11 @@ open Avalonia.FuncUI.LiveView.Types
 open Avalonia.FuncUI.LiveView.Types.Watcher
 
 type Props =
-    { Watcher: IReadable<IWatcherService>
-      Server: IReadable<Protocol.IServer>
-      Log: LogMessage -> unit }
+    {
+        Watcher: IReadable<IWatcherService>
+        Server: IReadable<Protocol.IServer>
+        Log: LogMessage -> unit
+    }
 
 module ShowEvalTextCheckBox =
     let create (check: IWritable<bool>) attrs =
@@ -38,12 +40,14 @@ module AutoEvalCheckBox =
 
 module EvalTextView =
     open Avalonia.FuncUI.Types
+
     let create (msgs: Msg list) showEvalText attrs =
         SelectableTextBlock.create [
             yield! attrs
             match msgs with
             | { Contents = contents } :: _ when showEvalText ->
                 SelectableTextBlock.textWrapping TextWrapping.Wrap
+
                 SelectableTextBlock.inlines [
                     for line in contents do
                         Run.createText line :> IView
@@ -90,7 +94,7 @@ let create id (props: Props) attrs =
 
             let evalResults = ctx.useState<list<PreviewFunc>> []
             let evalExn = ctx.useState<exn option> None
-            let evalDiagnostics = ctx.useState<Diagnostic list> ([], false)
+            let evalDiagnostics = ctx.useState<Diagnostic list>([], false)
 
             ctx.useEffect (
                 (fun _ ->
@@ -99,14 +103,18 @@ let create id (props: Props) attrs =
                         |> Observable.subscribe (fun x -> msgs.Set(x :: msgs.Current))
                         watcher.Current.OnEvalResult
                         |> Observable.subscribe (function
-                            | Ok { msg = msg
-                                   previewFuncs = previewFuncs
-                                   warnings = warnings } ->
+                            | Ok {
+                                     msg = msg
+                                     previewFuncs = previewFuncs
+                                     warnings = warnings
+                                 } ->
                                 evalDiagnostics.Set warnings
                                 evalResults.Set previewFuncs
-                            | Error { msg = msg
-                                      error = ex
-                                      warnings = warnings } ->
+                            | Error {
+                                        msg = msg
+                                        error = ex
+                                        warnings = warnings
+                                    } ->
                                 evalDiagnostics.Set warnings
                                 evalExn.Set(Some ex))
                     ]),
