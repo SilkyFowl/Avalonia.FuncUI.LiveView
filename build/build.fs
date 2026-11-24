@@ -139,7 +139,7 @@ let initTargets () =
                 MSBuildParams =
                     { p.MSBuildParams with
                         Targets = [ "Clean" ]
-                        Properties = [ "Configuration", "Debug" ]
+                        Properties = [ ("Configuration", "Debug") ]
                     }
             }))
 
@@ -150,7 +150,7 @@ let initTargets () =
                 MSBuildParams =
                     { p.MSBuildParams with
                         Targets = [ "Clean" ]
-                        Properties = [ "Configuration", "Release" ]
+                        Properties = [ ("Configuration", "Release") ]
                     }
             }))
 
@@ -210,7 +210,7 @@ let initTargets () =
                 Configuration = DotNet.Release
                 MSBuildParams =
                     { p.MSBuildParams with
-                        Properties = [ "GeneratePackageOnBuild", "true" ]
+                        Properties = [ ("GeneratePackageOnBuild", "true") ]
                     }
             }))
 

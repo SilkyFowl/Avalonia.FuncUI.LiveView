@@ -138,7 +138,7 @@ Add a dependency to `YourFuncUIApp.fsproj` as follows:
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net7.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>

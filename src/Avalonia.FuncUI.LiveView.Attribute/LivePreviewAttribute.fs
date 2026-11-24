@@ -2,6 +2,6 @@
 
 open System
 
-[<AttributeUsage(AttributeTargets.Property)>]
+[<AttributeUsage(AttributeTargets.Method ||| AttributeTargets.Property)>]
 type LivePreviewAttribute() =
     inherit Attribute()

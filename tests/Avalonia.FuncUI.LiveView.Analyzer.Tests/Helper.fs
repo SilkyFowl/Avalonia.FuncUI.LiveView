@@ -78,7 +78,7 @@ type FuncUIAnalysisService() =
 
     let tempFsx = Path.ChangeExtension(Path.GetTempFileName(), "fsx")
 
-    let parseAndCheckSingleFileAsync (input) =
+    let parseAndCheckSingleFileAsync (input: string) =
 
         async {
             do! File.WriteAllTextAsync(tempFsx, input) |> Async.AwaitTask

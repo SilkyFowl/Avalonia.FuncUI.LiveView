@@ -21,24 +21,25 @@ module Settings =
 
 
 module Msg =
+    open System.IO
     open System.Text.Json
     open System.Collections.Generic
 
     let enumerableBufferSize = 1024
 
 
-    let serializeAsync stream token value =
+    let serializeAsync (stream: Stream) token value =
         JsonSerializer.SerializeAsync<Msg>(stream, value, cancellationToken = token)
 
-    let deserializeAsync stream token =
+    let deserializeAsync (stream: Stream) token =
         JsonSerializer.DeserializeAsync<Msg>(stream, cancellationToken = token)
 
-    let serializeAsyncEnumerable stream token msgSeq =
+    let serializeAsyncEnumerable (stream: Stream) token msgSeq =
         let options = JsonSerializerOptions(DefaultBufferSize = enumerableBufferSize)
 
         JsonSerializer.SerializeAsync<IAsyncEnumerable<Msg>>(stream, msgSeq, options, token)
 
-    let deserializeAsyncEnumerable stream token =
+    let deserializeAsyncEnumerable (stream: Stream) token =
         let options =
             JsonSerializerOptions(DefaultBufferSize = enumerableBufferSize, AllowTrailingCommas = true)
 

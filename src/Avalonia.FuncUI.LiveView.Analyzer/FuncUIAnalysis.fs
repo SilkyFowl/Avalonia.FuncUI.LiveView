@@ -67,9 +67,14 @@ let stringArgDSLFuncMap =
                             |> Option.defaultWith (fun () ->
                                 failwith $"{m.ReflectedType}.{name}: Faild to find getGeneric type tarameter."))
 
-                    let m' = m.MakeGenericMethod typeParameters
+                    let m' =
+                        if m.IsGenericMethodDefinition then
+                            m.MakeGenericMethod typeParameters
+                        else
+                            m
 
-                    let invoke (str: string) = m'.Invoke((), [| box str |]) |> ignore
+                    let invoke (str: string) =
+                        m'.Invoke(null, [| box str |]) |> ignore
 
                     Some(name, invoke)
                 | _ -> None)
@@ -133,7 +138,8 @@ let (|LivePreviewFunc|_|) m =
         |> Seq.exists (fun attr ->
             let livePreviewAttr = typeof<LivePreviewAttribute>
 
-            attr.AttributeType.BasicQualifiedName = livePreviewAttr.FullName
+            attr.AttributeType.BasicQualifiedName
+            |> Option.exists ((=) livePreviewAttr.FullName)
             && attr.AttributeType.Assembly.QualifiedName = livePreviewAttr.Assembly.FullName)
 
     match m with

@@ -92,8 +92,10 @@ let create (diagnostics: Diagnostic list) attrs =
                                             | :? Control as ct, Key.C, KeyModifiers.Control ->
                                                 backgroundTask {
                                                     let clipboard = (TopLevel.GetTopLevel ct).Clipboard
+                                                    use dataTransfer = new DataTransfer()
+                                                    DataTransferItem.CreateText diagnostic.Message |> dataTransfer.Add
 
-                                                    do! clipboard.SetTextAsync diagnostic.Message
+                                                    do! clipboard.SetDataAsync dataTransfer
                                                 }
                                                 |> ignore
 

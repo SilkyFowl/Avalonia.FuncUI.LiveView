@@ -24,8 +24,7 @@ module ShowEvalTextCheckBox =
             yield! attrs
             CheckBox.content "Show EvalText"
             CheckBox.isChecked check.Current
-            CheckBox.onChecked (fun _ -> check.Set true)
-            CheckBox.onUnchecked (fun _ -> check.Set false)
+            CheckBox.onIsPressedChanged check.Set
         ]
 
 module AutoEvalCheckBox =
@@ -34,8 +33,7 @@ module AutoEvalCheckBox =
             yield! attrs
             CheckBox.content "Auto EvalText"
             CheckBox.isChecked check.Current
-            CheckBox.onChecked (fun _ -> check.Set true)
-            CheckBox.onUnchecked (fun _ -> check.Set false)
+            CheckBox.onIsPressedChanged check.Set
         ]
 
 module EvalTextView =

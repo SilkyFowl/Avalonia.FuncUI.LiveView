@@ -3,7 +3,7 @@
   "isRoot": true,
   "tools": {
     "paket": {
-      "version": "8.0.3",
+      "version": "12.0.0",
       "commands": [
         "paket"
       ],
@@ -13,13 +13,6 @@
       "version": "8.1.3",
       "commands": [
         "fantomas"
-      ],
-      "rollForward": false
-    },
-    "silkyfowl.avalonia.funcui.liveview.cli": {
-      "version": "0.0.4-preview06",
-      "commands": [
-        "funcui-liveview"
       ],
       "rollForward": false
     }

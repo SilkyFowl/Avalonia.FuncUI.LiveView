@@ -36,7 +36,7 @@ module FsiSession =
                 if isLivePreviewFunc m then
                     let fullName = getFullName m
 
-                    let previewFunc () = m.Invoke((), [||])
+                    let previewFunc () = m.Invoke(null, [||])
 
                     Some(fullName, previewFunc)
                 else

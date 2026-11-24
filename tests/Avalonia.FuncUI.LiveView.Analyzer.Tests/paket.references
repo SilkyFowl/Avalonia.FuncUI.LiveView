@@ -1,6 +1,6 @@
 FsUnit.xUnit
 Microsoft.NET.Test.Sdk
-xunit
+xunit.v3
 xunit.runner.visualstudio
 coverlet.collector
 FSharp.Compiler.Service
